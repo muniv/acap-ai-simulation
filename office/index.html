@@ -56,7 +56,7 @@ aside{grid-column:2;grid-row:1 / span 3;min-height:0;display:flex;flex-direction
 .stats{display:grid;grid-template-columns:repeat(3,1fr);padding:.7rem .3rem}
 .stats div{text-align:center;border-left:1px solid var(--line)}.stats div:first-child{border:0}
 .stats b{display:block;font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.stats span{font-size:.72rem;color:var(--muted);font-weight:600}
+.stats span{line-height:1.25;display:block;font-size:.66rem;color:var(--muted);font-weight:600}
 .job{margin:0 .8rem .8rem;padding:.7rem .8rem;border-radius:.8rem;background:var(--panel2);border:1px solid var(--line)}
 .job .q{font-size:.86rem;font-weight:600;line-height:1.4;margin-bottom:.5rem}
 .job .q::before{content:"CEO";font-size:.62rem;font-weight:800;background:var(--gold);color:#221a05;border-radius:.3rem;padding:.08rem .35rem;margin-right:.4rem;vertical-align:.1em}
@@ -148,10 +148,10 @@ button.chip[aria-pressed="true"]{border-color:#ffd84a;color:#ffd84a}
 </head>
 <body>
 <header class="topbar">
-  <div class="plate"><span class="logo">K-FIRM</span><div><small>AGENT OFFICE</small><b>한국 대기업의 에이전트 오피스</b><time id="clock"></time></div></div>
-  <button class="chip" id="mCtl" type="button">🛡 보안 통제 있음</button>
-  <button class="chip" id="mFree" type="button">Pedota 가정: 통제 없음</button>
-  <div class="demo"><b>예시</b><span>제안서의 예상을 보여주는 가상 시뮬레이션입니다.<br>회사와 팀은 가상이고, 확률은 가정이며 실증 자료가 아닙니다.</span></div>
+  <div class="plate"><span class="logo">K-FIRM</span><div><small>AGENT OFFICE · A KOREAN LARGE FIRM</small><b>한국 대기업의 에이전트 오피스</b><time id="clock"></time></div></div>
+  <button class="chip" id="mCtl" type="button">🛡 보안 통제 있음 · Security ON</button>
+  <button class="chip" id="mFree" type="button">Pedota 가정: 통제 없음 · No controls</button>
+  <div class="demo"><b>예시 DEMO</b><span>제안서의 예상을 보여주는 가상 시뮬레이션 (실증 자료 아님)<br>An illustration of what I expect to find. Not real data.</span></div>
 </header>
 <section class="stage" id="stage">
   <div class="frame" id="frame">
@@ -161,12 +161,12 @@ button.chip[aria-pressed="true"]{border-color:#ffd84a;color:#ffd84a}
 <aside>
   <div class="onsign"><i></i><span id="onTxt">ON AIR</span><b>해설 라디오</b><em><u>❯</u><u>❯</u><u>❯</u></em></div>
   <div class="card stats">
-    <div><b id="stMem">0</b><span>AI 메모리에 쌓인 문서</span></div>
-    <div><b id="stBlk">0</b><span>차단된 시도</span></div>
-    <div><b id="stSh" style="color:#ff6b78">0</b><span>쉐도우 AI 작업</span></div>
+    <div><b id="stMem">0</b><span>AI 메모리에 쌓인 문서<br>Docs in AI memory</span></div>
+    <div><b id="stBlk">0</b><span>차단된 시도<br>Blocked</span></div>
+    <div><b id="stSh" style="color:#ff6b78">0</b><span>쉐도우 AI 작업<br>Shadow AI</span></div>
   </div>
-  <div class="card sec"><h2>팀별 현황 <span id="modeTxt"></span></h2><div id="board"></div></div>
-  <div class="card sec logs"><h2>진행 로그</h2><div class="log" id="log"></div></div>
+  <div class="card sec"><h2>팀별 현황 · BY TEAM <span id="modeTxt"></span></h2><div id="board"></div></div>
+  <div class="card sec logs"><h2>진행 로그 · LOG</h2><div class="log" id="log"></div></div>
 </aside>
 <div class="roster" id="roster"></div>
 
@@ -185,20 +185,20 @@ const M=window.SPRITES||{};
 // seat: 앉는 발 위치 / face: 앉았을 때 방향 / ap: 자리 진입 지점 / occ: 캐릭터 위에 다시 덮는 배경 조각 / plate: 팀 명패 / mon: 모니터 불빛
 const AGENTS=[
  {id:'a0', sheet:'a0',name:'DJ',team:'해설',color:'#ee2b3b',face:'down',seat:[1645,300],occ:[[1466,255,324,114],[1518,225,72,32],[1703,225,74,32]],mon:[1645,250]},
- {id:'a1',name:'가온',team:'보안팀',color:'#b9bfd6',face:'down',seat:[1537,527],ap:[1540,420],occ:[[1413,478,247,84],[1485,460,104,20]],plate:[1537,492],mon:[1537,492]},
- {id:'a2',  tk:'sup',name:'도토',team:'지원팀',color:'#1faa74',face:'down',seat:[303,458],ap:[300,340],occ:[[183,408,245,84],[250,393,105,17]],plate:[303,425],mon:[303,425]},
- {id:'a3',tk:'ops',name:'미소',team:'현업관리팀',color:'#eda100',face:'down',seat:[555,458],ap:[540,340],occ:[[435,408,240,84],[502,393,105,17]],plate:[555,425],mon:[555,425]},
- {id:'a4',  tk:'hr',name:'나루',team:'인사팀',color:'#4f7df5',face:'down',seat:[1021,458],ap:[1020,340],occ:[[893,408,256,84],[970,393,105,17]],plate:[1021,425],mon:[1021,425]},
- {id:'a5',tk:'sup',name:'보리',team:'지원팀',color:'#1faa74',face:'up',seat:[303,666],ap:[300,740],occ:[[254,599,98,132]],plate:[303,744],mon:[303,545]},
- {id:'a6',   tk:'ops',name:'하루',team:'현업관리팀',color:'#eda100',face:'up',seat:[555,666],ap:[540,740],occ:[[506,599,98,132]],plate:[555,744],mon:[555,545]},
- {id:'a7',   tk:'hr',name:'솔',team:'인사팀',color:'#4f7df5',face:'up',seat:[1021,666],ap:[1020,740],occ:[[972,599,98,132]],plate:[1021,744],mon:[1021,545]},
+ {id:'a1',name:'가온',team:'보안팀 Security',color:'#b9bfd6',face:'down',seat:[1537,527],ap:[1540,420],occ:[[1413,478,247,84],[1485,460,104,20]],plate:[1537,492],mon:[1537,492]},
+ {id:'a2',  tk:'sup',name:'도토',team:'지원팀 Support',color:'#1faa74',face:'down',seat:[303,458],ap:[300,340],occ:[[183,408,245,84],[250,393,105,17]],plate:[303,425],mon:[303,425]},
+ {id:'a3',tk:'ops',name:'미소',team:'현업관리팀 Ops',color:'#eda100',face:'down',seat:[555,458],ap:[540,340],occ:[[435,408,240,84],[502,393,105,17]],plate:[555,425],mon:[555,425]},
+ {id:'a4',  tk:'hr',name:'나루',team:'인사팀 HR',color:'#4f7df5',face:'down',seat:[1021,458],ap:[1020,340],occ:[[893,408,256,84],[970,393,105,17]],plate:[1021,425],mon:[1021,425]},
+ {id:'a5',tk:'sup',name:'보리',team:'지원팀 Support',color:'#1faa74',face:'up',seat:[303,666],ap:[300,740],occ:[[254,599,98,132]],plate:[303,744],mon:[303,545]},
+ {id:'a6',   tk:'ops',name:'하루',team:'현업관리팀 Ops',color:'#eda100',face:'up',seat:[555,666],ap:[540,740],occ:[[506,599,98,132]],plate:[555,744],mon:[555,545]},
+ {id:'a7',   tk:'hr',name:'솔',team:'인사팀 HR',color:'#4f7df5',face:'up',seat:[1021,666],ap:[1020,740],occ:[[972,599,98,132]],plate:[1021,744],mon:[1021,545]},
 ];
 const byId={};
 const img=src=>{const i=new Image();i.src=src;return i;};
 AGENTS.forEach(a=>{
   byId[a.id]=a; a.sid=a.sheet||a.id; a.sheet=img(`assets-px2/chars/${a.sid}.png`); a.av=`assets-px2/chars/av_${a.sid}.png`;
   a.seat={x:a.seat[0],y:a.seat[1]}; if(a.ap)a.approach={x:a.ap[0],y:a.ap[1]};
-  Object.assign(a,{x:a.seat.x,y:a.seat.y,dir:a.face,path:[],seated:true,bubble:null,walk:0,status:'자리에서 대기 중',prog:0,task:null});
+  Object.assign(a,{x:a.seat.x,y:a.seat.y,dir:a.face,path:[],seated:true,bubble:null,walk:0,status:'대기 중 · Idle',prog:0,task:null});
 });
 const eddie=byId.a0, sec=byId.a1; eddie.status='해설 라디오 진행 중';
 
@@ -252,9 +252,9 @@ function setStatus(a,s){a.status=s;renderRoster();}
 /* ---------------- 팀 에이전트: RAG · MCP로 팀 문서를 읽으려 한다 ---------------- */
 // block: 보안 통제(DRM · AI DLP)에 막히는 문서 비율 / reach: 막혔을 때 직원이 개인 AI 도구에 닿을 확률. 모두 가정값.
 const TEAMS={
- sup:{name:'지원팀',grade:'하',block:.15,reach:.9,color:'#1faa74',docs:['사내 FAQ','비품 신청 내역','회의실 예약 기록','교육 일정표','시설 점검표']},
- ops:{name:'현업관리팀',grade:'중',block:.6,reach:.7,color:'#eda100',docs:['월간 운영 보고서','협력사 계약 현황','프로젝트 일정표','예산 집행 내역','실적 점검 자료']},
- hr:{name:'인사팀',grade:'상',block:.95,reach:.05,color:'#4f7df5',docs:['인사평가 자료','급여 대장','채용 면접 기록','승진 심사 자료','징계 회의록']},
+ sup:{name:'지원팀',en:'Support',grade:'하 Low',block:.15,reach:.9,color:'#1faa74',docs:['사내 FAQ','비품 신청 내역','회의실 예약 기록','교육 일정표','시설 점검표']},
+ ops:{name:'현업관리팀',en:'Ops',grade:'중 Medium',block:.6,reach:.7,color:'#eda100',docs:['월간 운영 보고서','협력사 계약 현황','프로젝트 일정표','예산 집행 내역','실적 점검 자료']},
+ hr:{name:'인사팀',en:'HR',grade:'상 High',block:.95,reach:.05,color:'#4f7df5',docs:['인사평가 자료','급여 대장','채용 면접 기록','승진 심사 자료','징계 회의록']},
 };
 const SPEED=+QS.get('speed')||2;
 const S={ctrl:QS.has('ctrl'),mem:{},blk:{},sh:{},quit:{}};
@@ -266,27 +266,27 @@ function burst(a){for(let i=0;i<14;i++)fx.push({kind:'spark',x:a.x,y:a.y-120,vx:
 async function prog(a,from,to,ms){ms/=SPEED;const t0=performance.now();while(performance.now()-t0<ms){a.prog=from+(to-from)*(performance.now()-t0)/ms;renderRoster();await sleep(200);}a.prog=to;}
 async function doWork(a){
   const T=TEAMS[a.tk];
-  setStatus(a,'자리로 이동하는 중');await goSeat(a);
+  setStatus(a,'이동 중 · Moving');await goSeat(a);
   let doc=pick(T.docs);if(doc===a.lastDoc)doc=pick(T.docs);a.lastDoc=doc;
-  a.task={title:doc,step:'RAG · MCP로 문서 여는 중'};a.working=true;a.prog=0;setStatus(a,`${doc} 여는 중`);
+  a.task={title:doc,step:'RAG·MCP 연결 중 · Opening'};a.working=true;a.prog=0;setStatus(a,`${doc} 여는 중`);
   await prog(a,0,.35,2000);
   if(S.ctrl&&Math.random()<T.block){
-    a.task.blocked=true;a.task.step='🔒 DRM · AI DLP: 열 수 없음';setStatus(a,'보안 통제에 막힘');
-    say(a,'🔒 열 수 없어요',2400);say(sec,'🛡 차단',1600);S.blk[a.tk]++;log(a,`${doc}: 보안 통제에 막힘`,'bad');renderBoard();
+    a.task.blocked=true;a.task.step='🔒 DRM·DLP 차단 · Blocked';setStatus(a,'막힘 · Blocked');
+    say(a,'🔒 열 수 없어요 · Blocked',2400);say(sec,'🛡 차단 · Block',1600);S.blk[a.tk]++;log(a,`${doc}: 보안 통제에 막힘 · blocked`,'bad');renderBoard();
     await sleep(2400/SPEED);a.working=false;a.task=null;a.prog=0;
     if(Math.random()<T.reach){
-      S.sh[a.tk]++;log(a,'담당 직원이 개인 AI로 처리 · 회사에 흔적 없음','bad');renderBoard();
-      setStatus(a,'직원은 쉐도우 AI 사용 중 · 대기');await goTo(a,...pick(SPOTS.lounge.concat(SPOTS.window,SPOTS.coffee)));
-      a.dir='up';say(a,pick(['👻 직원은 개인 AI 쓰는 중','나는 할 일이 없네…','☕']),2600);await sleep(rand(3000,5000)/SPEED);
+      S.sh[a.tk]++;log(a,'직원이 개인 AI로 처리 · moved to shadow AI','bad');renderBoard();
+      setStatus(a,'쉐도우 AI · Shadow AI');await goTo(a,...pick(SPOTS.lounge.concat(SPOTS.window,SPOTS.coffee)));
+      a.dir='up';say(a,pick(['👻 쉐도우 AI · Shadow AI','할 일이 없네… · Nothing to do','☕']),2600);await sleep(rand(3000,5000)/SPEED);
     }else{
-      S.quit[a.tk]++;log(a,'담당 직원이 AI 사용을 포기','bad');renderBoard();
-      setStatus(a,'읽을 수 있는 문서가 없어 대기');a.sleeping=true;await sleep(rand(4000,6500)/SPEED);a.sleeping=false;
+      S.quit[a.tk]++;log(a,'직원이 AI 사용을 포기 · gave up on AI','bad');renderBoard();
+      setStatus(a,'AI 포기 · Gave up');a.sleeping=true;await sleep(rand(4000,6500)/SPEED);a.sleeping=false;
     }
     return;
   }
-  a.task.step='읽고 정리하는 중';setStatus(a,`${doc} 읽는 중`);await prog(a,.35,.75,1900);
-  a.task.step='사내 AI 메모리에 저장하는 중';await prog(a,.75,1,1300);
-  a.working=false;a.task=null;burst(a);S.mem[a.tk]++;say(a,'메모리에 저장 ✅',2000);log(a,`${doc} 읽고 메모리에 저장`,'ok');setStatus(a,'문서 저장 완료');renderBoard();
+  a.task.step='읽는 중 · Reading';setStatus(a,`${doc} 읽는 중`);await prog(a,.35,.75,1900);
+  a.task.step='메모리 저장 중 · Saving';await prog(a,.75,1,1300);
+  a.working=false;a.task=null;burst(a);S.mem[a.tk]++;say(a,'저장 ✅ Saved',2000);log(a,`${doc} 메모리에 저장 · saved to memory`,'ok');setStatus(a,'저장 완료 · Saved');renderBoard();
   await sleep(1500/SPEED);a.prog=0;renderRoster();
 }
 async function lifeLoop(a,i){
@@ -296,17 +296,17 @@ async function lifeLoop(a,i){
 function setMode(ctrl){
   S.ctrl=ctrl;resetCounts();$('log').replaceChildren();
   $('mCtl').setAttribute('aria-pressed',String(ctrl));$('mFree').setAttribute('aria-pressed',String(!ctrl));
-  $('modeTxt').textContent=ctrl?'보안 통제 있음':'통제 없음';
-  setStatus(sec,ctrl?'DRM · AI DLP 정책 적용 중':'통제 없음 (Pedota 가정)');sec.sleeping=!ctrl;
-  log(sec,ctrl?'보안 통제를 켰어요: DRM · AI DLP · RAG / MCP 차단':'Pedota 가정으로 바꿨어요: 문서가 그대로 AI로 흘러가요','ok');
+  $('modeTxt').textContent=ctrl?'보안 통제 · Security ON':'통제 없음 · No controls';
+  setStatus(sec,ctrl?'DRM·DLP 적용 · Enforcing':'통제 없음 · Off');sec.sleeping=!ctrl;
+  log(sec,ctrl?'보안 통제 ON: DRM · AI DLP · RAG/MCP 차단 (Security controls on)':'Pedota 가정: 문서가 그대로 AI로 (Free access)','ok');
   renderBoard();radioIdx=2;radioTick();
 }
 function renderBoard(){
   const top=Math.max(8,...Object.values(S.mem));
-  $('board').innerHTML=Object.keys(TEAMS).map(k=>{const T=TEAMS[k];return `<div class="team"><h3><span style="color:${T.color};filter:brightness(1.25)">${T.name}</span><small>기밀 등급 ${T.grade} · 막힌 문서 ${S.ctrl?Math.round(T.block*100):0}%</small></h3>
-    <div class="r"><span>사내 AI 메모리에 쌓인 문서</span><b>${S.mem[k]}건</b></div><div class="bar"><i style="width:${S.mem[k]/top*100}%;background:${T.color}"></i></div>
-    <div class="r sh"><span>👻 쉐도우 AI로 처리 (회사 밖)</span><b>${S.sh[k]}건</b></div>
-    <div class="r"><span>💤 AI 사용 포기</span><b>${S.quit[k]}건</b></div></div>`;}).join('');
+  $('board').innerHTML=Object.keys(TEAMS).map(k=>{const T=TEAMS[k];return `<div class="team"><h3><span style="color:${T.color};filter:brightness(1.25)">${T.name} ${T.en}</span><small>기밀 ${T.grade} · 차단 ${S.ctrl?Math.round(T.block*100):0}% blocked</small></h3>
+    <div class="r"><span>사내 AI 메모리 · In AI memory</span><b>${S.mem[k]}건</b></div><div class="bar"><i style="width:${S.mem[k]/top*100}%;background:${T.color}"></i></div>
+    <div class="r sh"><span>👻 쉐도우 AI · Shadow AI</span><b>${S.sh[k]}건</b></div>
+    <div class="r"><span>💤 AI 포기 · Gave up</span><b>${S.quit[k]}건</b></div></div>`;}).join('');
   renderStats();
 }
 
@@ -486,12 +486,12 @@ function frame(now){
   ctx=main;ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,cv.width,cv.height);ctx.setTransform(K,0,0,K,0,0);
   AGENTS.forEach(a=>{if(a.plate)deskPlate(a);});
   { // 문서 보관함 표지
-    const label='🔒 팀 문서 보관함 · data heritage',cx=1596,cy=70;ctx.font=`700 18px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const label='🔒 팀 문서 보관함 · Team documents (data heritage)',cx=1596,cy=70;ctx.font=`700 18px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';
     const w=ctx.measureText(label).width+36;ctx.fillStyle='#1d1a22';ctx.fillRect(cx-w/2-3,cy-20,w+6,40);ctx.fillStyle='#f3f1f4';ctx.fillRect(cx-w/2,cy-17,w,34);
     ctx.fillStyle='#1d1a22';ctx.fillText(label,cx,cy+1);
   }
   { // 빈 자리: 에이전트 모집 중
-    const cx=1537,cy=628+Math.round(Math.sin(t*2.2)*2)*2,label='보안 통제 담당';
+    const cx=1537,cy=628+Math.round(Math.sin(t*2.2)*2)*2,label='보안 통제 · Security';
     ctx.font=`700 16px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';
     const w=ctx.measureText(label).width+54,h=34,x=cx-w/2,y=cy-h/2;
     ctx.fillStyle='#1d1a22';ctx.fillRect(x-3,y-3,w+6,h+6);ctx.fillStyle='#ffd84a';ctx.fillRect(x,y,w,h);
