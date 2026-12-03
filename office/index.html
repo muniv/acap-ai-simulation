@@ -238,7 +238,7 @@ function goTo(a,x,y,toSeat){
 const goSeat=a=>a.seated?Promise.resolve(true):goTo(a,a.approach.x,a.approach.y,true);
 function update(a,dt){
   if(!a.path.length)return;
-  const p=a.path[0],dx=p.x-a.x,dy=p.y-a.y,dist=Math.hypot(dx,dy),sp=165*dt;
+  const p=a.path[0],dx=p.x-a.x,dy=p.y-a.y,dist=Math.hypot(dx,dy),sp=165*dt*(window.__speed||1);
   if(dist<=sp){a.x=p.x;a.y=p.y;a.path.shift();
     if(p.seat){a.seated=true;a.dir=a.face;}
     if(!a.path.length&&a.moveRes){const r=a.moveRes;a.moveRes=null;r(true);}}
@@ -250,13 +250,13 @@ function face(a,o){const dx=o.x-a.x,dy=o.y-a.y;a.dir=Math.abs(dx)>Math.abs(dy)?(
 function setStatus(a,s){a.status=s;renderRoster();}
 
 /* ---------------- 팀 에이전트: RAG · MCP로 팀 문서를 읽으려 한다 ---------------- */
-// block: 보안 통제(DRM · AI DLP)에 막히는 문서 비율 / reach: 막혔을 때 직원이 개인 AI 도구에 닿을 확률. 모두 가정값.
+// block: 보안 통제(DRM · AI DLP)에 막히는 문서 비율 / reach: 막혔을 때 직원이 어떻게든 쉐도우 AI를 쓸 확률(필요가 클수록 높음). 모두 가정값.
 const TEAMS={
  sup:{name:'지원팀',en:'Support',grade:'하 Low',block:.15,reach:.9,color:'#1faa74',docs:['사내 FAQ','비품 신청 내역','회의실 예약 기록','교육 일정표','시설 점검표']},
- ops:{name:'현업관리팀',en:'Ops',grade:'중 Medium',block:.6,reach:.7,color:'#eda100',docs:['월간 운영 보고서','협력사 계약 현황','프로젝트 일정표','예산 집행 내역','실적 점검 자료']},
+ ops:{name:'현업관리팀',en:'Ops',grade:'중 Medium',block:.7,reach:.95,color:'#eda100',docs:['월간 운영 보고서','협력사 계약 현황','프로젝트 일정표','예산 집행 내역','실적 점검 자료']},
  hr:{name:'인사팀',en:'HR',grade:'상 High',block:.95,reach:.05,color:'#4f7df5',docs:['인사평가 자료','급여 대장','채용 면접 기록','승진 심사 자료','징계 회의록']},
 };
-const SPEED=+QS.get('speed')||2;
+const SPEED=+QS.get('speed')||2;window.__speed=SPEED;
 const S={ctrl:QS.has('ctrl'),mem:{},blk:{},sh:{},quit:{}};
 const resetCounts=()=>{for(const k in TEAMS){S.mem[k]=0;S.blk[k]=0;S.sh[k]=0;S.quit[k]=0;}};resetCounts();
 const sum=o=>Object.values(o).reduce((x,y)=>x+y,0);
@@ -276,8 +276,9 @@ async function doWork(a){
     await sleep(2400/SPEED);a.working=false;a.task=null;a.prog=0;
     if(Math.random()<T.reach){
       S.sh[a.tk]++;log(a,'직원이 개인 AI로 처리 · moved to shadow AI','bad');renderBoard();
-      setStatus(a,'쉐도우 AI · Shadow AI');await goTo(a,...pick(SPOTS.lounge.concat(SPOTS.window,SPOTS.coffee)));
-      a.dir='up';say(a,pick(['👻 쉐도우 AI · Shadow AI','할 일이 없네… · Nothing to do','☕']),2600);await sleep(rand(3000,5000)/SPEED);
+      setStatus(a,'쉐도우 AI · Shadow AI');say(a,'👻 쉐도우 AI · Shadow AI',1800);
+      if(Math.random()<.3){await goTo(a,...pick(SPOTS.lounge.concat(SPOTS.window,SPOTS.coffee)));a.dir='up';say(a,pick(['할 일이 없네… · Nothing to do','☕']),2000);await sleep(rand(2000,3000)/SPEED);}
+      else await sleep(rand(1800,2600)/SPEED);
     }else{
       S.quit[a.tk]++;log(a,'직원이 AI 사용을 포기 · gave up on AI','bad');renderBoard();
       setStatus(a,'AI 포기 · Gave up');a.sleeping=true;await sleep(rand(4000,6500)/SPEED);a.sleeping=false;
